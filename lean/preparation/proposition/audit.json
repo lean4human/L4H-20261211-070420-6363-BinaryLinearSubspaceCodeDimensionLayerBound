@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both extremal layer indices are included. At ambient dimension zero only the zero index is tested.",
+      "clause": "ambient-and-dimensions",
+      "conclusion": "At each permitted ambient dimension and layer index the proposition gives the same dimension specific inequality for every admissible code.",
+      "definitions": "The residue field with two elements and coordinate functions indexed by a finite set realize the canonical binary vector space. Its submodules are the codeword candidates.",
+      "dependencies": "The ambient type is the finite coordinate module over the binary field. The geometry and its layers are described on printed page one.",
+      "hypotheses": "The hypotheses are evaluated in the selected finite ambient space and allow it to have dimension zero.",
+      "nonvacuity": "The basis subset construction of Theorem Six supplies an admissible code in each ambient dimension and realizes every allowed layer.",
+      "quantifiers": "Both ambient dimension and layer index are universally quantified. The layer index ranges from zero to ambient dimension inclusive.",
+      "scope_and_credit": "Braun, Etzion, and Vardy specify the binary ambient space in their second open problem and use the dimension convention introduced in Section One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The greatest submodule is the unique possible highest dimensional member. It is also the zero submodule in ambient dimension zero.",
+      "clause": "whole-space-codeword",
+      "conclusion": "The upper bound concerns codes with the full space member. This condition applies at every layer index.",
+      "definitions": "The greatest element of the ambient submodule lattice is the whole coordinate space viewed as a subspace.",
+      "dependencies": "The top element in Mathlib identifies the required submodule independently of any operation on the code.",
+      "hypotheses": "Membership of the greatest submodule is an explicit hypothesis alongside zero membership and the conditions on the code operation.",
+      "nonvacuity": "The span of the entire basis in Theorem Six supplies the full space member. This construction includes the empty basis in dimension zero.",
+      "quantifiers": "Every code set tested by the inequality must contain the whole ambient space as one of its codewords.",
+      "scope_and_credit": "Open Problem Two on page fifteen requires this member explicitly, as part of the same original question about dimension layer counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least submodule coincides with the greatest submodule in ambient dimension zero.",
+      "clause": "zero-space-codeword",
+      "conclusion": "The counted layer of dimension zero contains the zero submodule and no other subspace.",
+      "definitions": "The least submodule consists of the zero vector. The subtype element packages this submodule and its membership proof.",
+      "dependencies": "Subtype membership and the least element of the submodule lattice define the identity used in the group conditions.",
+      "hypotheses": "The code contains the zero subspace independently of its other members, and the group laws give this member a two sided identity role.",
+      "nonvacuity": "The basis subset code contains the span of the empty subset, which realizes the required zero codeword.",
+      "quantifiers": "For each code set the zero subspace membership proof supplies the same element used as the identity of addition.",
+      "scope_and_credit": "Definition Two on page seven specifies both zero membership and the identity assigned to the zero subspace.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At ambient dimension zero the singleton code has one operation and it satisfies all of the group equations.",
+      "clause": "code-addition",
+      "conclusion": "The counted layer depends only on the carrier. A bound for every qualifying operation is equivalent to a bound for every carrier admitting one.",
+      "definitions": "The codomain ensures closure. Associativity, commutativity, two sided identity and self inverse codewords give the specified abelian group law.",
+      "dependencies": "Subtype equality expresses the group laws directly. Definition Three imposes the separate isometry premise on this operation.",
+      "hypotheses": "The equations concern one operation on the code subtype. The same operation must satisfy translation invariance.",
+      "nonvacuity": "Symmetric difference of basis subsets transported to their spans realizes the stated addition in Theorem Six.",
+      "quantifiers": "The equations quantify over all tuples of codewords of the required arity. Every operation satisfying these equations and the isometry condition is covered.",
+      "scope_and_credit": "Definition Two on page seven defines linear addition and specifies the zero subspace and the self inverse property.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal arguments and zero dimensional intersections are allowed. The formula therefore gives zero for equal subspaces and the rank for distance to zero.",
+      "clause": "subspace-distance",
+      "conclusion": "The resulting quantity is the source subspace distance used in the translation equality.",
+      "definitions": "The expression sums the two finite ranks and subtracts twice the finite rank of their intersection, represented by the submodule meet.",
+      "dependencies": "Mathlib supplies finite rank and submodule meet. The integer arithmetic gives Equation One on printed page two.",
+      "hypotheses": "All three ranks are finite and are over the binary field. Integer casts give ordinary subtraction.",
+      "nonvacuity": "The expression is defined for every pair in the basis subset code and for the singleton zero dimensional code.",
+      "quantifiers": "Distance is defined for all pairs of ambient subspaces and is applied to codeword subspaces in the isometry hypothesis.",
+      "scope_and_credit": "Section One gives the distance on the projective space, and Definition Three uses it in the definition of a linear code.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal inputs and translation by the zero member are allowed. For a singleton code the unique triple has both sides equal.",
+      "clause": "translation-isometry",
+      "conclusion": "The distance between equally translated inputs equals the distance between the two original inputs.",
+      "definitions": "Translation fixes the first argument of code addition. The underlying submodules of its outputs are inputs to the distance function.",
+      "dependencies": "The identity uses the ambient distance just defined. Group translation has an inverse, so a separate bijectivity condition is unnecessary.",
+      "hypotheses": "The distance identity is imposed on the same operation satisfying Definition Two, thereby imposing the linear code condition of Definition Three.",
+      "nonvacuity": "Translations by symmetric difference in Theorem Six preserve the number of basis coordinates at which two subsets differ.",
+      "quantifiers": "The translating codeword and both input codewords are universally quantified in the same code subtype.",
+      "scope_and_credit": "Definition Three on page eight gives this identity using indexed names for the two input codewords.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the two endpoints the layer and its binomial coefficient each have cardinality one. At ambient dimension zero the endpoints coincide.",
+      "clause": "dimension-layer-upper-bound",
+      "conclusion": "The layer cardinality is bounded above by the ordinary binomial coefficient, with ambient dimension as its upper argument and layer index as its lower argument.",
+      "definitions": "The counted set consists exactly of codeword submodules of binary finite rank equal to the layer index. It is finite because the underlying binary vector space is finite.",
+      "dependencies": "Finite rank gives binary dimension. Set cardinality and natural number binomial coefficient express the two sides of the inequality.",
+      "hypotheses": "The group axioms, metric condition and both extremal membership conditions remain premises for this inequality.",
+      "nonvacuity": "The basis subset code of Theorem Six attains the proposed bound at every layer and demonstrates that the hypotheses can hold.",
+      "quantifiers": "The inequality is universally quantified over all admissible layer indices and all codes and operations that satisfy the premises.",
+      "scope_and_credit": "Open Problem Two on page fifteen asks whether this inequality holds. The positive proposition and its negation encode the two answer directions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0f3e5344b9b09815c4a6948afbafee103c8a37ed08ca874778f6b5eee75d44f4",
+  "repository": "lean4human/L4H-20261211-070420-6363-BinaryLinearSubspaceCodeDimensionLayerBound",
+  "reviewer_operation": "site-review-vQGcsQx0ke7UbpltQvS6ixQJNjP34jMftTbZ0uY1c8E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript states the full second open problem with the definitions that make it precise. The seven clauses cover the binary ambient geometry and dimension range, the full and zero codewords, the code operation, the distance formula, preservation under translation and the layer upper bound. Section One, Equation One, and Definitions Two and Three supply the conventions of the paper. The bound retains the explicit full space hypothesis and counts each layer using the ordinary binomial coefficient.",
+  "source_digest": "8eaf3694692af3e683057547c968ccce9aeeea8a646c26120879dfeefbea06d2",
+  "target_id": "proposition"
+}
