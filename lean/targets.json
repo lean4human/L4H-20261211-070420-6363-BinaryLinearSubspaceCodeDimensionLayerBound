@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-070420-6363-BinaryLinearSubspaceCodeDimensionLayerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 0$, let $\\mathcal C$ be a binary linear subspace code in $\\mathbb F_2^n$ that contains the whole space $\\mathbb F_2^n$ as a codeword. Prove or disprove that for every integer $k$ with $0\\le k\\le n$,\n$$\n\\left|\\{X\\in\\mathcal C:\\dim_{\\mathbb F_2}X=k\\}\\right|\\le \\binom{n}{k}.\n$$",
+          "title": "Dimension-layer bound for binary linear subspace codes containing the ambient space",
+          "value": "The question asks for a sharp upper bound on the number of codewords of each dimension in a binary linear subspace code containing the ambient space."
+        },
+        "zh": {
+          "statement": "设 $n$ 为任意非负整数，$\\mathcal C$ 为 $\\mathbb F_2^n$ 中的二元线性子空间码，并且整个环境空间 $\\mathbb F_2^n$ 是 $\\mathcal C$ 的一个码字。证明或否证，对每个满足 $0\\le k\\le n$ 的整数 $k$，都有\n$$\n\\left|\\{X\\in\\mathcal C:\\dim_{\\mathbb F_2}X=k\\}\\right|\\le \\binom{n}{k}.\n$$",
+          "title": "含环境空间的二元线性子空间码的逐维数上界",
+          "value": "本题询问含整个环境空间的二元线性子空间码，在每个维数层中能有多少码字，以及坐标子空间码达到的数目是否为该层的上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michael Braun",
+          "Tuvi Etzion",
+          "Alexander Vardy"
+        ],
+        "locator": "Section Five, Open Problem Two, printed page fifteen of the first arXiv version",
+        "path": "README.md",
+        "prior_credit": "Michael Braun, Tuvi Etzion, and Alexander Vardy proposed this dimension-by-dimension bound as Open Problem Two. Their Theorem Six gives the coordinate code that attains the proposed bound in every dimension.",
+        "revision": "15b6f11dd918608a92b62410bb28a1cc92bb5661",
+        "sha256": "8eaf3694692af3e683057547c968ccce9aeeea8a646c26120879dfeefbea06d2"
+      },
+      "state": "preparing",
+      "target_digest": "9b99628599aad583d5f18af312aae0e01f13b4553c31008a66b2673b06f67722"
+    }
+  }
 }
