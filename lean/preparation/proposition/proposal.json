@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 0$, let $\\mathcal C$ be a binary linear subspace code in $\\mathbb F_2^n$ that contains the whole space $\\mathbb F_2^n$ as a codeword. Prove or disprove that for every integer $k$ with $0\\le k\\le n$,",
+      "id": "ambient-and-dimensions",
+      "lean_fragment": "  ∀ (n k : ℕ), k ≤ n →\n    let S := Submodule (ZMod 2) (Fin n → ZMod 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "that contains the whole space $\\mathbb F_2^n$ as a codeword.",
+      "id": "whole-space-codeword",
+      "lean_fragment": "    ∀ (C : Set S) (hzero : (⊥ : S) ∈ C), (⊤ : S) ∈ C →\n      let zero : C := ⟨⊥, hzero⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A binary linear subspace code $\\mathcal C$ is a set of subspaces of $\\mathbb F_2^n$ containing the zero subspace $\\{0\\}$.",
+      "id": "zero-space-codeword",
+      "lean_fragment": "    ∀ (C : Set S) (hzero : (⊥ : S) ∈ C), (⊤ : S) ∈ C →\n      let zero : C := ⟨⊥, hzero⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There is an operation $\\boxplus\\colon\\mathcal C\\times\\mathcal C\\to\\mathcal C$ making $\\mathcal C$ an abelian group with identity $\\{0\\}$ and $X\\boxplus X=\\{0\\}$ for each $X\\in\\mathcal C$.",
+      "id": "code-addition",
+      "lean_fragment": "      ∀ add : C → C → C,\n        (∀ X Y Z : C, add (add X Y) Z = add X (add Y Z)) →\n        (∀ X Y : C, add X Y = add Y X) →\n        (∀ X : C, add zero X = X ∧ add X zero = X) →\n        (∀ X : C, add X X = zero) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nd_S(X\\boxplus Y,X\\boxplus Z)=d_S(Y,Z),\\qquad\nd_S(U,V)=\\dim_{\\mathbb F_2}U+\\dim_{\\mathbb F_2}V-2\\dim_{\\mathbb F_2}(U\\cap V),\n$$\nwhere the distance formula applies to all ambient subspaces $U,V$. The coefficient $\\binom{n}{k}$ is the ordinary binomial coefficient.",
+      "id": "subspace-distance",
+      "lean_fragment": "    let d : S → S → ℤ := fun X Y =>\n      (Module.finrank (ZMod 2) X : ℤ) +\n        (Module.finrank (ZMod 2) Y : ℤ) -\n        2 * (Module.finrank (ZMod 2) ↥(X ⊓ Y) : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every translation by a codeword is an isometry. For all $X,Y,Z\\in\\mathcal C$,\n$$\nd_S(X\\boxplus Y,X\\boxplus Z)=d_S(Y,Z),\\qquad\nd_S(U,V)=\\dim_{\\mathbb F_2}U+\\dim_{\\mathbb F_2}V-2\\dim_{\\mathbb F_2}(U\\cap V),\n$$\nwhere the distance formula applies to all ambient subspaces $U,V$. The coefficient $\\binom{n}{k}$ is the ordinary binomial coefficient.",
+      "id": "translation-isometry",
+      "lean_fragment": "        (∀ X Y Z : C, d (add X Y).val (add X Z).val = d Y.val Z.val) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that for every integer $k$ with $0\\le k\\le n$,\n$$\n\\left|\\{X\\in\\mathcal C:\\dim_{\\mathbb F_2}X=k\\}\\right|\\le \\binom{n}{k}.\n$$",
+      "id": "dimension-layer-upper-bound",
+      "lean_fragment": "        Set.ncard {X : S | X ∈ C ∧ Module.finrank (ZMod 2) X = k} ≤ Nat.choose n k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-15b6f11dd918608a92b62410bb28a1cc92bb5661",
+  "reading": {
+    "en": {
+      "contribution": "The formal target states the proposed bound for each admissible dimension and for every binary linear subspace code containing the ambient space. It expresses code addition and distance preservation explicitly and uses the ordinary binomial coefficient.",
+      "credit": "Michael Braun, Tuvi Etzion, and Alexander Vardy posed the question in Section Five of the first arXiv version of Linearity and Complements in Projective Space. Their Theorem Six constructs a code from the spans of basis subsets that attains the proposed bound in every dimension.",
+      "motivation": "The authors ask how large a binary linear subspace code can be. When the ambient space is a codeword, their second open problem asks for a bound on the number of codewords in each individual dimension.",
+      "statement": "For every integer $n\\ge 0$, let $\\mathcal C$ be a binary linear subspace code in $\\mathbb F_2^n$ that contains the whole space $\\mathbb F_2^n$ as a codeword. Prove or disprove that for every integer $k$ with $0\\le k\\le n$,\n$$\n\\left|\\{X\\in\\mathcal C:\\dim_{\\mathbb F_2}X=k\\}\\right|\\le \\binom{n}{k}.\n$$",
+      "title": "Dimension-layer bound for binary linear subspace codes containing the ambient space"
+    },
+    "zh": {
+      "contribution": "形式化命题对每个容许维数和每个含全空间码字的二元线性子空间码陈述所问的上界。目标明确表达码加法及其保持距离的条件，并采用普通二项式系数。",
+      "credit": "Michael Braun、Tuvi Etzion 与 Alexander Vardy 在 Linearity and Complements in Projective Space 的 arXiv 第一版第五节提出此问。论文第六定理用一组基的各个子集所张成的空间构造线性码，每个维数层都达到所问的上界。",
+      "motivation": "作者研究二元线性子空间码可有多少码字。第五节的第二个开放问题聚焦于含全空间码字的情形，询问每个维数层的码字数是否分别满足指定的上界。",
+      "statement": "设 $n$ 为任意非负整数，$\\mathcal C$ 为 $\\mathbb F_2^n$ 中的二元线性子空间码，并且整个环境空间 $\\mathbb F_2^n$ 是 $\\mathcal C$ 的一个码字。证明或否证，对每个满足 $0\\le k\\le n$ 的整数 $k$，都有\n$$\n\\left|\\{X\\in\\mathcal C:\\dim_{\\mathbb F_2}X=k\\}\\right|\\le \\binom{n}{k}.\n$$",
+      "title": "含环境空间的二元线性子空间码的逐维数上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-070420-6363-BinaryLinearSubspaceCodeDimensionLayerBound",
+  "review_scope": {
+    "boundary_cases": "The zero and highest layers each contain exactly one codeword because both extremal subspaces must be members of the code. At ambient dimension zero they are one layer and its sole member is both zero and full space.",
+    "correspondence": {
+      "conclusion": "The target bounds the number of codewords of each specified dimension above by the ordinary binomial coefficient for choosing that dimension from the ambient dimension.",
+      "correspondence": "The coordinate space over the residue field with two elements models the binary ambient space. Submodule meet gives intersection. The extremal submodules, finite rank, set cardinality and natural number binomial coefficient express the membership conditions and inequality.",
+      "definitions": "Pages one and two describe the set of subspaces of the canonical binary vector space and its distance. Definition Two on page seven gives the code group and Definition Three on page eight gives translation invariance.",
+      "hypotheses": "The ambient dimension and layer index are natural numbers, with the index at most the ambient dimension. The zero and full subspaces occur in the code. Its addition is associative and commutative with zero identity, all codewords are self inverse, and translations preserve subspace distance.",
+      "reviewer": "site-review-vQGcsQx0ke7UbpltQvS6ixQJNjP34jMftTbZ0uY1c8E",
+      "scope": "This is the separately numbered second open problem. The Lean target states the positive universal inequality, so proving the target or its negation answers the question. The neighboring questions on total size and on complement domains have separate statements.",
+      "source_statement": "Open Problem Two in Section Five on printed page fifteen asks for the bound on each dimension layer of a binary linear subspace code having the entire ambient space as a codeword."
+    },
+    "dependencies": "The Lean file imports Mathlib and defines one proposition using the binary residue field, finite coordinate modules, submodules, finite rank, set cardinality and ordinary binomial coefficients. Section One and Definitions Two and Three supply the mathematical conventions.",
+    "domains": "Codewords are submodules of the binary coordinate space of the given finite dimension. Code addition ranges over members of one code. The distance formula applies to arbitrary ambient subspaces, and the translation law ranges over triples in the code.",
+    "nonvacuity": "In each ambient dimension the spans of subsets of a basis with symmetric difference addition meet the hypotheses by Theorem Six. Each span has dimension equal to the size of its basis subset, so that code gives equality in all layers.",
+    "preparer": "site-publication-15b6f11dd918608a92b62410bb28a1cc92bb5661",
+    "reviewer": "site-review-vQGcsQx0ke7UbpltQvS6ixQJNjP34jMftTbZ0uY1c8E",
+    "source_sha256": "8eaf3694692af3e683057547c968ccce9aeeea8a646c26120879dfeefbea06d2",
+    "target_digest": "9b99628599aad583d5f18af312aae0e01f13b4553c31008a66b2673b06f67722"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michael Braun",
+      "Tuvi Etzion",
+      "Alexander Vardy"
+    ],
+    "locator": "Section Five, Open Problem Two, printed page fifteen of the first arXiv version",
+    "path": "README.md",
+    "prior_credit": "Michael Braun, Tuvi Etzion, and Alexander Vardy proposed this dimension-by-dimension bound as Open Problem Two. Their Theorem Six gives the coordinate code that attains the proposed bound in every dimension.",
+    "revision": "15b6f11dd918608a92b62410bb28a1cc92bb5661",
+    "sha256": "8eaf3694692af3e683057547c968ccce9aeeea8a646c26120879dfeefbea06d2"
+  },
+  "source_digest": "8eaf3694692af3e683057547c968ccce9aeeea8a646c26120879dfeefbea06d2",
+  "sources": {
+    "README.md": {
+      "sha256": "8eaf3694692af3e683057547c968ccce9aeeea8a646c26120879dfeefbea06d2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ), k ≤ n →\n    let S := Submodule (ZMod 2) (Fin n → ZMod 2)\n    let d : S → S → ℤ := fun X Y =>\n      (Module.finrank (ZMod 2) X : ℤ) +\n        (Module.finrank (ZMod 2) Y : ℤ) -\n        2 * (Module.finrank (ZMod 2) ↥(X ⊓ Y) : ℤ)\n    ∀ (C : Set S) (hzero : (⊥ : S) ∈ C), (⊤ : S) ∈ C →\n      let zero : C := ⟨⊥, hzero⟩\n      ∀ add : C → C → C,\n        (∀ X Y Z : C, add (add X Y) Z = add X (add Y Z)) →\n        (∀ X Y : C, add X Y = add Y X) →\n        (∀ X : C, add zero X = X ∧ add X zero = X) →\n        (∀ X : C, add X X = zero) →\n        (∀ X Y Z : C, d (add X Y).val (add X Z).val = d Y.val Z.val) →\n        Set.ncard {X : S | X ∈ C ∧ Module.finrank (ZMod 2) X = k} ≤ Nat.choose n k\n",
+    "state": "preparing",
+    "target_digest": "9b99628599aad583d5f18af312aae0e01f13b4553c31008a66b2673b06f67722"
+  },
+  "target_id": "proposition"
+}
